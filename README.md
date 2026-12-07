@@ -14,6 +14,8 @@ Aplicação Web (SPA) leve, estática e responsiva para comparar preços de prod
 - **Repositório:** https://github.com/carloskvasir/mesma-prateleira
 - **Deploy (GitHub Pages):** https://carloskvasir.github.io/mesma-prateleira/
 
+![Preview da aplicação Mesma Prateleira](docs/evidencias/preview.png)
+
 ## Sobre o projeto
 
 O **Mesma Prateleira** é um comparador de preço por unidade pensado para uso rápido com uma mão só no corredor do supermercado. Em vez de exigir contas de cabeça com pesos quebrados ou embalagens de tamanhos diferentes, o aplicativo coloca todas as opções "na mesma prateleira", destacando em tempo real qual item entrega o menor custo efetivo e qual o percentual de economia em relação às alternativas.
