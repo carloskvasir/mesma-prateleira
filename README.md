@@ -1,82 +1,206 @@
 # Mesma Prateleira
 
 [![CI — Integração Contínua](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/ci.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/ci.yml)
+[![Security](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/security.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/security.yml)
 [![Deploy GitHub Pages](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/deploy.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/deploy.yml)
+[![Monitoramento](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/monitor.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/monitor.yml)
+[![Docker GHCR](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/docker.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/docker.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=carloskvasir_mesma-prateleira&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=carloskvasir_mesma-prateleira)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=carloskvasir_mesma-prateleira&metric=coverage)](https://sonarcloud.io/summary/new_code?id=carloskvasir_mesma-prateleira)
 
-Aplicação Web (SPA) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida para a **Atividade Prática 1** da disciplina **IC18SW** (UTFPR – Câmpus Dois Vizinhos).
+Aplicação Web (**SPA**) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida na disciplina **IC18SW — Integração Contínua** (UTFPR – Câmpus Dois Vizinhos).
 
 - **Autor:** Carlos Kvasir
 - **LinkedIn:** [linkedin.com/in/carloskvasir](https://www.linkedin.com/in/carloskvasir)
 - **GitHub:** [@carloskvasir](https://github.com/carloskvasir)
 - **Contato:** gpg@kvasir.dev
 - **Repositório:** https://github.com/carloskvasir/mesma-prateleira
-- **Deploy (GitHub Pages):** https://carloskvasir.github.io/mesma-prateleira/
+- **Aplicação publicada (GitHub Pages):** https://carloskvasir.github.io/mesma-prateleira/
 
 ![Preview da aplicação Mesma Prateleira](docs/evidencias/preview.png)
 
-## Sobre o projeto
+---
 
-O **Mesma Prateleira** é um comparador de preço por unidade pensado para uso rápido com uma mão só no corredor do supermercado. Em vez de exigir contas de cabeça com pesos quebrados ou embalagens de tamanhos diferentes, o aplicativo coloca todas as opções "na mesma prateleira", destacando em tempo real qual item entrega o menor custo efetivo e qual o percentual de economia em relação às alternativas.
+## 1. Sobre o projeto
 
-A versão inicial (V1) é 100% client-side, sem necessidade de backend, utilizando estado local, exemplos em JSON e persistência de histórico via `localStorage`, pronta para publicação estática em Cloudflare Pages (`public/_redirects`) ou GitHub Pages.
+O **Mesma Prateleira** é um comparador de preço por unidade projetado para uso rápido com uma mão só no corredor do supermercado. Em vez de exigir cálculos mentais com pesos quebrados ou embalagens de tamanhos diferentes, o aplicativo equaliza automaticamente todas as opções para `1 kg`, `1 L` ou `1 unidade`, destacando em tempo real qual item entrega o menor custo efetivo e o percentual de economia em relação às alternativas.
 
-## Problema que o serviço pretende resolver
+Ao redor da aplicação foi construído um processo completo de **CI/CD**, integrando versionamento semântico, Pull Requests, testes unitários/integração e E2E, análise estática com SonarQube Cloud, segurança de dependências/SAST/secrets, build e deploy automatizados no GitHub Pages, monitoramento agendado e containerização Docker publicada no GHCR.
 
-Nas gôndolas de supermercado, consumidores enfrentam frequentemente distorções de preço e **reduflação** (*shrinkflation*): embalagens reduzidas (por exemplo, de 500 g para 400 g ou de 1 L para 900 ml) que aparentam estar mais baratas no valor de etiqueta, mas custam significativamente mais por quilo ou por litro.
+---
 
-Mesmo quando há etiquetas de preço por unidade na prateleira, elas costumam ser pequenas, inconsistentes entre marcas ou ausentes em promoções e fardos. O **Mesma Prateleira** resolve essa fricção oferecendo uma calculadora instantânea, clara e à prova de erros de conversão entre grandezas (`g` vs `kg`, `ml` vs `L` e `un`).
+## 2. Serviço proposto
 
-## Público-alvo
+### Problema que o serviço pretende resolver
 
-- **Consumidores em geral** que desejam economizar nas compras recorrentes de supermercado, farmácia e atacarejo.
-- **Famílias e estudantes universitários** com orçamento controlado que comparam marcas, tamanhos econômicos e pacotes promocionais.
-- **Pequenos comerciantes e compradores de insumos** que precisam validar rapidamente o melhor custo-benefício entre fornecedores e embalagens.
+Nas gôndolas de supermercado, consumidores enfrentam distorções de preço e **reduflação** (*shrinkflation*): embalagens reduzidas (por exemplo, de `500 g` para `400 g` ou de `1 L` para `900 ml`) que aparentam estar mais baratas na etiqueta, mas custam mais caro por quilo ou litro. O **Mesma Prateleira** elimina essa fricção oferecendo comparação instantânea e à prova de erros entre grandezas (`g` vs `kg`, `ml` vs `L`, `un`).
 
-## Funcionalidades
+### Público-alvo
+
+- **Consumidores em geral** que desejam economizar em compras recorrentes de supermercado, farmácia e atacarejo.
+- **Famílias e estudantes universitários** com orçamento controlado comparando marcas, tamanhos econômicos e fardos promocionais.
+- **Pequenos comerciantes e compradores de insumos** que validam custo-benefício entre embalagens e fornecedores.
+
+### Possibilidades de monetização
+
+- **Ofertas patrocinadas equalizadas:** espaços discretos e claramente identificados (demonstrados no componente `AdSlotMock`) onde mercados locais podem divulgar ofertas já apresentadas com preço por `kg`, `L` ou `un`.
+- **Links de afiliados:** redirecionamento opcional para compras online em parceiros com menor preço unitário.
+- **Recursos Pro (futuro):** listas de compras sincronizadas, histórico de variação de preços por mercado e leitura de etiquetas via câmera (OCR).
+
+---
+
+## 3. Funcionalidades
 
 - **Comparador em tempo real (`/`):**
-  - Inicia com dois cards prontos para digitação rápida (`inputMode="decimal"` para teclado numérico no celular e suporte a vírgula ou ponto).
-  - Permite adicionar quantos produtos forem necessários (`+ Adicionar produto`) e remover itens excedentes.
-  - Equaliza automaticamente **Massa** (`g` e `kg` → `R$/kg`), **Volume** (`ml` e `L` → `R$/L`) e **Unidade** (`un` → `R$/un`).
-  - Detecta e bloqueia comparações inválidas entre grandezas incompatíveis (ex.: massa com volume), oferecendo ajuste rápido com um clique.
-  - Exibe banner de destaque com o vencedor, preço equalizado, percentual de economia em relação à segunda opção e ranking ordenado.
-  - Botão **Carregar exemplo** com cenários reais de supermercado (`src/data/presets.json`).
+  - Inicia com dois cards prontos para digitação mobile (`inputMode="decimal"`, suporte a vírgula e ponto).
+  - Adição e remoção dinâmica de produtos (`+ Adicionar produto`).
+  - Equalização automática de **Massa** (`g`/`kg` → `R$/kg`), **Volume** (`ml`/`L` → `R$/L`) e **Unidade** (`un` → `R$/un`).
+  - Detecção de unidades incompatíveis (ex.: massa com volume) com botão de ajuste em um clique.
+  - Banner de destaque do vencedor, ranking ordenado, cálculo de economia percentual e botão **Copiar resumo** para compartilhamento rápido.
+  - Botão **Carregar exemplo** com cenários reais (`src/data/presets.json`).
 - **Histórico local (`/historico`):**
-  - Salva comparações no `localStorage` com título opcional e data/hora.
-  - Permite reabrir qualquer comparação salva diretamente no comparador ou excluir registros.
+  - Persistência 100% client-side em `localStorage`, permitindo reabrir comparações salvas no comparador ou excluir registros.
 - **Página Sobre (`/sobre`):**
-  - Explica o funcionamento do app, o conceito de reduflação e demonstra de forma transparente o espaço reservado para monetização futura (`AdSlotMock`).
-- **Navegação SPA:**
-  - Transições instantâneas entre Comparador, Histórico e Sobre sem recarregamento de página, com fallback SPA configurado para Cloudflare Pages (`public/_redirects`).
+  - Explicação visual do problema da reduflação, guia de uso e demonstração transparente do espaço de monetização (`AdSlotMock`).
 
-## Tecnologias utilizadas
+---
 
-- **React 19** + **TypeScript** (tipagem estrita)
-- **Vite** (bundler e servidor de desenvolvimento)
-- **Tailwind CSS v4** (estilização mobile-first)
-- **React Router** (`react-router-dom`) para roteamento SPA
-- **Lucide React** para ícones leves em SVG
-- **Vitest** para testes unitários da regra de negócio (`src/utils/equalizer.test.ts`)
-- **ESLint** para padronização e qualidade de código
-- **Intl.NumberFormat** (`pt-BR` / `BRL`) para formatação monetária e de datas
+## 4. Tecnologias utilizadas
 
-## Possibilidades de monetização
+- **Frontend:** React 19, TypeScript (tipagem estrita), Vite 8, Tailwind CSS v4, React Router v7, Lucide React.
+- **Testes:** Vitest, `@vitest/coverage-v8`, React Testing Library, `jsdom` e Playwright (E2E).
+- **Qualidade e Segurança:** ESLint, SonarQube Cloud, GitHub CodeQL (SAST), Gitleaks (secret scanning), `npm audit` e Dependabot.
+- **CI/CD, Hospedagem e Containerização:** GitHub Actions, GitHub Pages, Docker (multi-stage com Nginx unprivileged) e GitHub Container Registry (GHCR).
 
-Para manter a ferramenta gratuita e útil ao consumidor sem comprometer a usabilidade, o produto prevê caminhos sustentáveis de monetização:
+---
 
-- **Ofertas patrocinadas equalizadas:** espaços discretos e identificados (demonstrados no componente `AdSlotMock`) onde supermercados e atacarejos locais podem divulgar ofertas da semana já apresentadas com preço por `kg`, `L` ou `un`.
-- **Links de afiliados:** redirecionamento opcional para compras online em marketplaces e redes parceiras quando houver oferta com melhor preço unitário.
-- **Versão Pro / Listas inteligentes (futuro):** recursos avançados opcionais, como listas de compras sincronizadas em nuvem, histórico de variação de preços por estabelecimento e leitura de etiquetas por câmera (OCR).
+## 5. Arquitetura da aplicação
 
-## Como executar o projeto localmente
+A aplicação é 100% client-side (sem necessidade de backend), organizada por responsabilidades:
 
-### Pré-requisitos
+```text
+mesma-prateleira/
+├── .github/
+│   ├── dependabot.yml           # Atualizações semanais de npm e GitHub Actions
+│   └── workflows/
+│       ├── ci.yml               # CI: lint, testes, cobertura, SonarQube e build
+│       ├── security.yml         # Segurança: npm audit, Gitleaks e CodeQL
+│       ├── deploy.yml           # CD: validação + build + deploy GitHub Pages
+│       ├── monitor.yml          # Observabilidade: health check agendado + issue
+│       └── docker.yml           # Bônus: build multi-stage e push para GHCR
+├── docs/evidencias/             # Capturas de tela das execuções e dashboard
+├── e2e/                         # Testes ponta a ponta com Playwright
+├── public/
+│   ├── _redirects               # Fallback SPA para Cloudflare Pages
+│   └── favicon.svg
+├── src/
+│   ├── components/              # Navbar, ProductCard, ResultSummary, AdSlotMock
+│   ├── data/presets.json        # Exemplos pré-prontos de supermercado
+│   ├── pages/                   # ComparadorPage, HistoricoPage, SobrePage
+│   ├── types/product.ts         # Tipagem estrita do domínio
+│   └── utils/                   # equalizer.ts (lógica pura), storage.ts e testes
+├── Dockerfile                   # Build multi-stage (Node 24 -> Nginx unprivileged)
+├── nginx.conf                   # Configuração SPA (try_files) e gzip
+└── sonar-project.properties     # Integração com SonarQube Cloud + lcov.info
+```
 
-- **Node.js** 20+ e **npm** instalados.
+---
 
-### Passos
+## 6. Estratégia de branches e versionamento
+
+O projeto adota **GitHub Flow** combinado com **Conventional Commits** e **Versionamento Semântico (SemVer)**:
+
+- **`main`:** branch principal sempre estável e pronta para produção. Todo `push` ou `merge` dispara CI, segurança, deploy no GitHub Pages e publicação da imagem Docker.
+- **Branches de trabalho curtas:** criadas a partir de `main` com prefixos semânticos (`feat/...`, `fix/...`, `docs/...`, `ci/...`).
+- **Pull Requests (PRs):** toda evolução relevante passa por PR validado automaticamente pelo GitHub Actions (`CI — Integração Contínua`, `Security`, `CodeQL`, `SonarCloud Code Analysis` e `Docker`) antes do merge.
+- **Versionamento Semântico (Git Tags + Releases):** entregas estáveis são marcadas com tags anotadas (`v1.0.0`, `v1.1.0`, `v1.2.0`), seguindo `vMAJOR.MINOR.PATCH`.
+
+```text
+main ─────────●───────────────────────────●─────────► (deploy contínuo + tag vX.Y.Z)
+               \                         /
+                ●───● (feat/...) ──► PR + CI/Security ✓
+```
+
+---
+
+## 7. Pipeline CI/CD
+
+O processo automatizado é orquestrado pelo **GitHub Actions** com separação clara de responsabilidades:
+
+```text
+Commit / Pull Request (main)
+        │
+        ├──► ci.yml       → Checkout → npm ci → Lint → Testes → Cobertura → SonarQube (Quality Gate) → Build
+        ├──► security.yml → npm audit (high/critical) + Gitleaks (secrets) + CodeQL (SAST)
+        ├──► docker.yml   → Build multi-stage Docker (+ push no GHCR em main/tags)
+        └──► deploy.yml   → Testes + Lint + Audit → Build (dist/ + 404.html) → Deploy GitHub Pages
+                                                                                      │
+        monitor.yml (cron 6/6h) ◄─────────────────────────────────────────────────────┘
+        └──► Health Check HTTP 200 + conteúdo esperado → Sucesso ✓ / Issue automática ✕
+```
+
+### Como verificar uma execução
+
+1. Acesse a aba **Actions** em https://github.com/carloskvasir/mesma-prateleira/actions.
+2. Selecione qualquer workflow (`CI — Integração Contínua`, `Security`, `CI & Deploy GitHub Pages`, `Monitoramento` ou `Docker`).
+3. Clique na execução desejada para inspecionar os logs, artefatos e o resumo (`Summary`).
+
+---
+
+## 8. Testes automatizados
+
+- **Testes unitários e de integração (`Vitest` + `React Testing Library`):**
+  - `src/utils/equalizer.test.ts`: valida conversões `g`/`kg`, `ml`/`L`, `un`, incompatibilidade entre grandezas, divisão por zero, negativos, empates e formatação `BRL`.
+  - `src/utils/storage.test.ts`: valida persistência, exclusão, limpeza e tratamento de JSON corrompido no `localStorage`.
+  - `src/App.test.tsx`: valida todos os fluxos de interface (comparação, empate, alinhamento de unidades, presets, cópia de resumo, histórico e página Sobre).
+  - Cobertura atual: **95,0% no SonarQube Cloud** (**99,5% de linhas** no relatório local `v8`).
+- **Testes E2E (`Playwright`):**
+  - `e2e/mesma-prateleira.spec.ts`: executa 4 jornadas reais no navegador Chromium (`npm run test:e2e` ou `npm run test:e2e:headed`).
+
+---
+
+## 9. Qualidade de código
+
+- **ESLint + TypeScript strict (`tsc -b`):** bloqueiam código não utilizado, tipos inseguros e violações de boas práticas React Hooks.
+- **SonarQube Cloud:** integrado ao `ci.yml` via `SonarSource/sonarqube-scan-action@v8.5.1`, consumindo o relatório `coverage/lcov.info` e com `sonar.qualitygate.wait=true` em `sonar-project.properties` para interromper o pipeline caso o Quality Gate falhe.
+- Resultado atual: **Quality Gate Passed**, **0 bugs (A)**, **0 vulnerabilities (A)**, **0 code smells (A)** e **0,0% duplications**.
+
+---
+
+## 10. Segurança
+
+O pipeline aplica múltiplas camadas de segurança sem credenciais no código-fonte:
+
+| Camada | Ferramenta | Função no projeto |
+|---|---|---|
+| Análise de dependências | `npm audit --audit-level=high` | Bloqueia o pipeline e o deploy diante de vulnerabilidades críticas ou altas |
+| Atualização contínua | **GitHub Dependabot** (`.github/dependabot.yml`) | Abre PRs semanais para atualizar dependências `npm` e `github-actions` |
+| Secret scanning | **Gitleaks CLI** (`.github/workflows/security.yml`) | Varre o histórico Git para garantir ausência de chaves ou tokens expostos |
+| SAST | **GitHub CodeQL** + **SonarQube Cloud** | Analisa estaticamente o código TypeScript/JavaScript em busca de falhas de segurança |
+| Gestão de segredos | **GitHub Actions Secrets** | O `SONAR_TOKEN` é injetado exclusivamente via `${{ secrets.SONAR_TOKEN }}`, nunca versionado |
+
+---
+
+## 11. Build e artefatos
+
+- **Como o build é realizado:** o comando `npm run build` executa primeiro a verificação de tipos (`tsc -b`) e em seguida o empacotamento otimizado via `vite build`.
+- **Arquivos do artefato (`dist/`):**
+  - `dist/index.html` (ponto de entrada da SPA com paths resolvidos via `VITE_BASE_PATH`)
+  - `dist/404.html` (cópia de `index.html` gerada no pipeline para fallback de rotas SPA no GitHub Pages)
+  - `dist/assets/*.js` e `dist/assets/*.css` (bundles minificados com hash para cache imutável)
+  - `dist/favicon.svg` e `dist/_redirects`
+- **Etapa de produção e uso na publicação:** o artefato `dist/` é gerado na etapa `Build de produção (GitHub Pages)` do workflow `deploy.yml`, empacotado pela action `actions/upload-pages-artifact@v3` e implantado pela etapa seguinte (`deploy`) com `actions/deploy-pages@v4`.
+
+---
+
+## 12. Deploy
+
+### Deploy automatizado (Produção)
+
+A aplicação é publicada automaticamente no **GitHub Pages** a cada atualização em `main`, disponível em:
+**https://carloskvasir.github.io/mesma-prateleira/**
+
+### Como executar o projeto localmente
 
 ```bash
 # 1. Clone o repositório
@@ -86,84 +210,69 @@ cd mesma-prateleira
 # 2. Instale as dependências
 npm install
 
-# 3. Execute o servidor de desenvolvimento
+# 3. Execute em modo de desenvolvimento
 npm run dev
 ```
 
-A aplicação ficará disponível no endereço exibido no terminal (por padrão `http://localhost:5173`).
-
-### Outros comandos úteis
+Outros comandos úteis:
 
 ```bash
-# Executar testes unitários da lógica de equalização
-npm test
-
-# Verificar lint
-npm run lint
-
-# Gerar build de produção estático em dist/
-npm run build
-
-# Visualizar localmente o build de produção
-npm run preview
+npm test                 # Testes unitários e de integração (Vitest)
+npm run test:coverage    # Testes com relatório de cobertura + coverage/lcov.info
+npm run test:e2e         # Testes E2E com Playwright (headless)
+npm run test:e2e:headed  # Testes E2E com navegador aberto
+npm run lint             # Verificação ESLint
+npm run build            # Build de produção em dist/
 ```
 
-## Integração Contínua
+---
 
-O projeto conta com um pipeline automatizado de Integração Contínua (CI) para validar automaticamente cada alteração enviada ao repositório, garantindo que testes, lint e build de produção continuem íntegros.
+## 13. Monitoramento e observabilidade
 
-### Ferramenta utilizada
+O monitoramento pós-deploy é executado pelo workflow [`.github/workflows/monitor.yml`](.github/workflows/monitor.yml), separando claramente as responsabilidades:
 
-- **GitHub Actions**, configurado no arquivo [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (além do workflow de publicação contínua no GitHub Pages em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
+- **CI/CD:** valida e entrega novas versões do código.
+- **Monitoramento:** verifica continuamente se a versão já publicada continua disponível e íntegra.
 
-### Quando o pipeline é executado
+Funcionamento do workflow `monitor.yml`:
 
-O workflow `ci.yml` é disparado automaticamente em dois eventos:
+- **Gatilhos:** execução agendada a cada 6 horas (`cron: '0 */6 * * *'`) e disparo manual (`workflow_dispatch`).
+- **Health Check:** acessa `https://carloskvasir.github.io/mesma-prateleira/` com até **3 retentativas**, valida **HTTP 200**, verifica a presença do conteúdo esperado (`<title>Mesma Prateleira</title>`) e registra tempo de resposta e status no `GITHUB_STEP_SUMMARY`.
+- **Alerta automatizado:** em caso de falha persistente, abre automaticamente uma **GitHub Issue** de indisponibilidade (evitando duplicação caso já exista uma aberta).
 
-- **`push`** na branch `main`;
-- **`pull_request`** direcionado à branch `main`.
+---
 
-### Etapas do pipeline
+## 14. Docker (opcional)
 
-1. **Checkout do repositório** (`actions/checkout@v5`): baixa o código-fonte da revisão atual.
-2. **Configuração do ambiente Node.js** (`actions/setup-node@v5`): prepara o Node.js 24 com cache do `npm`.
-3. **Instalação das dependências** (`npm ci`): instala exatamente as versões travadas em `package-lock.json`.
-4. **Testes unitários** (`npm test`): valida a regra de negócio de equalização com Vitest.
-5. **Verificação de lint** (`npm run lint`): executa o ESLint em todo o projeto.
-6. **Build de produção** (`npm run build`): executa checagem de tipos (`tsc -b`) e gera o pacote estático (`vite build`).
+Como requisito bônus, o projeto conta com containerização completa:
 
-```text
-Push / Pull Request (main)
-        │
-        ▼
-    Checkout
-        │
-        ▼
-  npm ci (Dependências)
-        │
-        ▼
-  Testes + Lint + Build
-        │
-        ├── sucesso ──► ✓
-        └── falha   ──► ✕
+- **`Dockerfile` multi-stage:** compila a SPA em `node:24-alpine` e serve apenas os arquivos estáticos em `nginxinc/nginx-unprivileged:1.27-alpine` (container não-root na porta `8080`, com `HEALTHCHECK` integrado e fallback SPA em `nginx.conf`).
+- **Automação e Registry:** o workflow [`.github/workflows/docker.yml`](.github/workflows/docker.yml) valida o build em Pull Requests e publica a imagem automaticamente no **GitHub Container Registry (GHCR)**:
+
+```bash
+# Executar diretamente a imagem publicada no GHCR
+docker run --rm -p 8080:8080 ghcr.io/carloskvasir/mesma-prateleira:latest
+
+# Ou construir localmente
+docker build -t mesma-prateleira .
+docker run --rm -p 8080:8080 mesma-prateleira
 ```
 
-### Como verificar uma execução
+Acesse em `http://localhost:8080`.
 
-1. Acesse o repositório no GitHub: https://github.com/carloskvasir/mesma-prateleira.
-2. Clique na aba **Actions** no menu superior.
-3. Selecione o workflow **CI — Integração Contínua** na barra lateral esquerda.
-4. Clique na execução correspondente ao commit desejado para inspecionar o status (`✓` sucesso ou `✕` falha) e os logs detalhados de cada etapa.
+---
 
-## Evidências da análise de qualidade
+## 15. Evidências
 
-O pipeline de Integração Contínua (`.github/workflows/ci.yml`) executa lint, testes unitários, geração de cobertura (`coverage/lcov.info`), análise estática no **SonarQube Cloud** (`SonarSource/sonarqube-scan-action`) e build de produção a cada push ou pull request na branch `main`.
-
-### Pipeline
+### Pipeline de Integração Contínua
 
 ![Pipeline](docs/evidencias/pipeline.png)
 
-### SonarQube
+### Segurança (npm audit, Gitleaks e CodeQL)
+
+![Segurança](docs/evidencias/seguranca.png)
+
+### SonarQube Cloud
 
 ![SonarQube](docs/evidencias/sonarqube.png)
 
@@ -171,38 +280,6 @@ O pipeline de Integração Contínua (`.github/workflows/ci.yml`) executa lint, 
 
 ![Quality Gate](docs/evidencias/quality-gate.png)
 
-## Estratégia de Branches, Pull Requests e Versionamento
+### Monitoramento da Aplicação Publicada
 
-O projeto adota **GitHub Flow** combinado com **Conventional Commits** e **Versionamento Semântico (SemVer)**, alinhado ao pipeline de Integração Contínua e Deploy Contínuo.
-
-### Estratégia de Branches (GitHub Flow)
-
-- **`main`:** branch principal sempre estável e pronta para produção. Todo `push` ou `merge` em `main` dispara automaticamente a validação completa (`ci.yml`) e o deploy no GitHub Pages (`deploy.yml`).
-- **Branches de trabalho curtas:** novas evoluções são desenvolvidas em branches criadas a partir de `main`, seguindo prefixos semânticos:
-  - `feat/<nome-da-funcionalidade>` — novas funcionalidades (ex.: `feat/copiar-resumo-e-fluxo-git`)
-  - `fix/<nome-da-correcao>` — correções de bugs ou apontamentos de qualidade
-  - `docs/<assunto>` — atualizações de documentação
-  - `ci/<assunto>` ou `chore/<assunto>` — ajustes de pipeline, testes ou configuração
-
-```text
-main ─────────●───────────────────────────●─────────► (deploy contínuo + tag vX.Y.Z)
-               \                         /
-                ●───● (feat/...) ──► PR + CI ✓
-```
-
-### Fluxo de Pull Requests
-
-1. Criar uma branch descritiva a partir de `main`.
-2. Realizar commits atômicos e semânticos (*Conventional Commits*: `feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`, `chore:`).
-3. Abrir um **Pull Request (PR)** apontando para `main` descrevendo o contexto, as alterações e como validar.
-4. Aguardar a aprovação automática do pipeline **CI — Integração Contínua** (ESLint, Vitest, cobertura `lcov.info`, SonarQube Cloud e build de produção).
-5. Realizar o merge para `main` preservando o histórico do PR e remover a branch temporária.
-
-### Versionamento (SemVer)
-
-As versões estáveis do produto são marcadas com **Git Tags** anotadas seguindo [Semantic Versioning](https://semver.org/) (`vMAJOR.MINOR.PATCH`):
-
-- **MAJOR (`v2.0.0`):** mudanças incompatíveis na estrutura ou experiência principal.
-- **MINOR (`v1.1.0`):** novas funcionalidades compatíveis com a versão atual (ex.: botão de copiar resumo da comparação).
-- **PATCH (`v1.0.1`):** correções de bugs e melhorias pontuais.
-
+![Monitoramento](docs/evidencias/monitoramento.png)
