@@ -3,6 +3,7 @@
 Aplicação Web (SPA) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida para a **Atividade Prática 1** da disciplina **IC18SW** (UTFPR – Câmpus Dois Vizinhos).
 
 - **Autor:** Carlos Kvasir
+- **LinkedIn:** [linkedin.com/in/carloskvasir](https://www.linkedin.com/in/carloskvasir)
 - **GitHub:** [@carloskvasir](https://github.com/carloskvasir)
 - **Contato:** gpg@kvasir.dev
 - **Repositório:** https://github.com/carloskvasir/mesma-prateleira
