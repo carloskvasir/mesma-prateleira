@@ -2,6 +2,12 @@
 
 Aplicação Web (SPA) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida para a **Atividade Prática 1** da disciplina **IC18SW** (UTFPR – Câmpus Dois Vizinhos).
 
+- **Autor:** Carlos Kvasir
+- **GitHub:** [@carloskvasir](https://github.com/carloskvasir)
+- **Contato:** gpg@kvasir.dev
+- **Repositório:** https://github.com/carloskvasir/mesma-prateleira
+- **Deploy (GitHub Pages):** https://carloskvasir.github.io/mesma-prateleira/
+
 ## Sobre o projeto
 
 O **Mesma Prateleira** é um comparador de preço por unidade pensado para uso rápido com uma mão só no corredor do supermercado. Em vez de exigir contas de cabeça com pesos quebrados ou embalagens de tamanhos diferentes, o aplicativo coloca todas as opções "na mesma prateleira", destacando em tempo real qual item entrega o menor custo efetivo e qual o percentual de economia em relação às alternativas.
@@ -66,7 +72,7 @@ Para manter a ferramenta gratuita e útil ao consumidor sem comprometer a usabil
 
 ```bash
 # 1. Clone o repositório
-git clone <url-do-repositorio>
+git clone https://github.com/carloskvasir/mesma-prateleira.git
 cd mesma-prateleira
 
 # 2. Instale as dependências
