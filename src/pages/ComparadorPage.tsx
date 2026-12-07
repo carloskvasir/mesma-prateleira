@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { BookmarkCheck, BookmarkPlus, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import presetsData from '../data/presets.json';
+import { AdSlotMock } from '../components/AdSlotMock';
 import { ProductCard } from '../components/ProductCard';
 import { ResultSummary } from '../components/ResultSummary';
 import type { PresetComparison, ProductItem, SavedComparison, UnitType } from '../types/product';
@@ -275,6 +276,8 @@ export function ComparadorPage() {
           </div>
         </section>
       )}
+
+      <AdSlotMock compact />
     </div>
   );
 }
