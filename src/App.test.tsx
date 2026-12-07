@@ -48,6 +48,9 @@ describe('Mesma Prateleira — Testes de integração de interface', () => {
     expect(screen.getByRole('heading', { name: /Café 1kg/i })).toHaveTextContent('28,00/kg');
     expect(screen.getByText(/6,7% mais barato que a segunda opção/i)).toBeInTheDocument();
 
+    await user.click(screen.getByRole('button', { name: /Copiar resumo/i }));
+    expect(screen.getByRole('button', { name: /Copiado!/i })).toBeInTheDocument();
+
     // Testa empate
     const price2 = within(card2).getByLabelText(/Preço/i);
     await user.clear(price2);

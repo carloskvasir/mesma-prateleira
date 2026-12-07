@@ -171,3 +171,38 @@ O pipeline de Integração Contínua (`.github/workflows/ci.yml`) executa lint, 
 
 ![Quality Gate](docs/evidencias/quality-gate.png)
 
+## Estratégia de Branches, Pull Requests e Versionamento
+
+O projeto adota **GitHub Flow** combinado com **Conventional Commits** e **Versionamento Semântico (SemVer)**, alinhado ao pipeline de Integração Contínua e Deploy Contínuo.
+
+### Estratégia de Branches (GitHub Flow)
+
+- **`main`:** branch principal sempre estável e pronta para produção. Todo `push` ou `merge` em `main` dispara automaticamente a validação completa (`ci.yml`) e o deploy no GitHub Pages (`deploy.yml`).
+- **Branches de trabalho curtas:** novas evoluções são desenvolvidas em branches criadas a partir de `main`, seguindo prefixos semânticos:
+  - `feat/<nome-da-funcionalidade>` — novas funcionalidades (ex.: `feat/copiar-resumo-e-fluxo-git`)
+  - `fix/<nome-da-correcao>` — correções de bugs ou apontamentos de qualidade
+  - `docs/<assunto>` — atualizações de documentação
+  - `ci/<assunto>` ou `chore/<assunto>` — ajustes de pipeline, testes ou configuração
+
+```text
+main ─────────●───────────────────────────●─────────► (deploy contínuo + tag vX.Y.Z)
+               \                         /
+                ●───● (feat/...) ──► PR + CI ✓
+```
+
+### Fluxo de Pull Requests
+
+1. Criar uma branch descritiva a partir de `main`.
+2. Realizar commits atômicos e semânticos (*Conventional Commits*: `feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`, `chore:`).
+3. Abrir um **Pull Request (PR)** apontando para `main` descrevendo o contexto, as alterações e como validar.
+4. Aguardar a aprovação automática do pipeline **CI — Integração Contínua** (ESLint, Vitest, cobertura `lcov.info`, SonarQube Cloud e build de produção).
+5. Realizar o merge para `main` preservando o histórico do PR e remover a branch temporária.
+
+### Versionamento (SemVer)
+
+As versões estáveis do produto são marcadas com **Git Tags** anotadas seguindo [Semantic Versioning](https://semver.org/) (`vMAJOR.MINOR.PATCH`):
+
+- **MAJOR (`v2.0.0`):** mudanças incompatíveis na estrutura ou experiência principal.
+- **MINOR (`v1.1.0`):** novas funcionalidades compatíveis com a versão atual (ex.: botão de copiar resumo da comparação).
+- **PATCH (`v1.0.1`):** correções de bugs e melhorias pontuais.
+

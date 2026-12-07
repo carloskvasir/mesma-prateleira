@@ -1,4 +1,5 @@
-import { AlertTriangle, Award, Info, TrendingDown } from 'lucide-react';
+import { useState } from 'react';
+import { AlertTriangle, Award, Check, Copy, Info, TrendingDown } from 'lucide-react';
 import type { ComparisonResult } from '../types/product';
 import { formatCurrencyBRL } from '../utils/equalizer';
 
@@ -8,6 +9,8 @@ interface ResultSummaryProps {
 }
 
 export function ResultSummary({ result, onAlignUnits }: ResultSummaryProps) {
+  const [copied, setCopied] = useState(false);
+
   if (result.status === 'incompatible') {
     return (
       <section
@@ -88,6 +91,18 @@ export function ResultSummary({ result, onAlignUnits }: ResultSummaryProps) {
       ? `${savingsPercentageVsSecond.toFixed(1).replace('.', ',')}% mais barato que a segunda opção`
       : null;
 
+  const summaryLine = `Mesma Prateleira: ${bestDeal.displayName} — ${formatCurrencyBRL(
+    bestDeal.equalizedPrice,
+  )}/${bestDeal.displayUnitLabel}${savingsText ? ` (${savingsText})` : ''}`;
+
+  async function handleCopySummary() {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(summaryLine);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }
+
   return (
     <section
       aria-live="polite"
@@ -117,6 +132,26 @@ export function ResultSummary({ result, onAlignUnits }: ResultSummaryProps) {
               </p>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              void handleCopySummary();
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700/80 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                Copiado!
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                Copiar resumo
+              </>
+            )}
+          </button>
         </div>
       </div>
 
