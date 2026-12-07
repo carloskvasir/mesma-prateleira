@@ -8,11 +8,13 @@ on:
 
 jobs:
   validate:
-    name: Validar build, lint e testes
+    name: Validar qualidade, cobertura e build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Configurar Node.js
         uses: actions/setup-node@v5
@@ -23,11 +25,19 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Verificar lint
+        run: npm run lint
+
       - name: Executar testes unitários
         run: npm test
 
-      - name: Verificar lint
-        run: npm run lint
+      - name: Gerar cobertura de testes
+        run: npm run test:coverage
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       - name: Executar build de produção
         run: npm run build
