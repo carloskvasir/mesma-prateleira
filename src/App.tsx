@@ -1,14 +1,13 @@
+import { Navbar } from './components/Navbar';
+import { ComparadorPage } from './pages/ComparadorPage';
+
 export default function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Mesma Prateleira
-        </h1>
-        <p className="text-slate-600">
-          Comparador de preço por unidade — carregando estrutura inicial.
-        </p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <Navbar />
+      <main className="mx-auto max-w-3xl px-4 py-6 pb-16">
+        <ComparadorPage />
+      </main>
+    </div>
   );
 }
