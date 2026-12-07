@@ -118,8 +118,8 @@ O workflow `ci.yml` é disparado automaticamente em dois eventos:
 
 ### Etapas do pipeline
 
-1. **Checkout do repositório** (`actions/checkout@v4`): baixa o código-fonte da revisão atual.
-2. **Configuração do ambiente Node.js** (`actions/setup-node@v4`): prepara o Node.js 24 com cache do `npm`.
+1. **Checkout do repositório** (`actions/checkout@v5`): baixa o código-fonte da revisão atual.
+2. **Configuração do ambiente Node.js** (`actions/setup-node@v5`): prepara o Node.js 24 com cache do `npm`.
 3. **Instalação das dependências** (`npm ci`): instala exatamente as versões travadas em `package-lock.json`.
 4. **Testes unitários** (`npm test`): valida a regra de negócio de equalização com Vitest.
 5. **Verificação de lint** (`npm run lint`): executa o ESLint em todo o projeto.
