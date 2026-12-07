@@ -99,3 +99,51 @@ npm run build
 # Visualizar localmente o build de produção
 npm run preview
 ```
+
+## Integração Contínua
+
+O projeto conta com um pipeline automatizado de Integração Contínua (CI) para validar automaticamente cada alteração enviada ao repositório, garantindo que testes, lint e build de produção continuem íntegros.
+
+### Ferramenta utilizada
+
+- **GitHub Actions**, configurado no arquivo [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (além do workflow de publicação contínua no GitHub Pages em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
+
+### Quando o pipeline é executado
+
+O workflow `ci.yml` é disparado automaticamente em dois eventos:
+
+- **`push`** na branch `main`;
+- **`pull_request`** direcionado à branch `main`.
+
+### Etapas do pipeline
+
+1. **Checkout do repositório** (`actions/checkout@v4`): baixa o código-fonte da revisão atual.
+2. **Configuração do ambiente Node.js** (`actions/setup-node@v4`): prepara o Node.js 24 com cache do `npm`.
+3. **Instalação das dependências** (`npm ci`): instala exatamente as versões travadas em `package-lock.json`.
+4. **Testes unitários** (`npm test`): valida a regra de negócio de equalização com Vitest.
+5. **Verificação de lint** (`npm run lint`): executa o ESLint em todo o projeto.
+6. **Build de produção** (`npm run build`): executa checagem de tipos (`tsc -b`) e gera o pacote estático (`vite build`).
+
+```text
+Push / Pull Request (main)
+        │
+        ▼
+    Checkout
+        │
+        ▼
+  npm ci (Dependências)
+        │
+        ▼
+  Testes + Lint + Build
+        │
+        ├── sucesso ──► ✓
+        └── falha   ──► ✕
+```
+
+### Como verificar uma execução
+
+1. Acesse o repositório no GitHub: https://github.com/carloskvasir/mesma-prateleira.
+2. Clique na aba **Actions** no menu superior.
+3. Selecione o workflow **CI — Integração Contínua** na barra lateral esquerda.
+4. Clique na execução correspondente ao commit desejado para inspecionar o status (`✓` sucesso ou `✕` falha) e os logs detalhados de cada etapa.
+
