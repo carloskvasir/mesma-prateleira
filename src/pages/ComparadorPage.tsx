@@ -15,7 +15,9 @@ function createId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  const bytes = new Uint32Array(2);
+  crypto.getRandomValues(bytes);
+  return `${Date.now()}-${bytes[0]!.toString(36)}-${bytes[1]!.toString(36)}`;
 }
 
 function createEmptyItem(unit: UnitType = 'g'): ProductItem {

@@ -25,7 +25,7 @@ export function HistoricoPage() {
   const [history, setHistory] = useState<SavedComparison[]>(() => loadSavedComparisons());
 
   function handleReopen(entry: SavedComparison) {
-    navigate('/', {
+    void navigate('/', {
       state: {
         reopenItems: entry.items,
         reopenTitle: entry.title,
