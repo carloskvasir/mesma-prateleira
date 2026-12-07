@@ -30,8 +30,8 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Testes unitários e lint
-        run: npm test && npm run lint
+      - name: Testes unitários, lint e auditoria de dependências
+        run: npm test && npm run lint && npm audit --audit-level=high
 
       - name: Build de produção (GitHub Pages)
         env:
