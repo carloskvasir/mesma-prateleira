@@ -1,0 +1,95 @@
+# Mesma Prateleira
+
+Aplicação Web (SPA) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida para a **Atividade Prática 1** da disciplina **IC18SW** (UTFPR – Câmpus Dois Vizinhos).
+
+## Sobre o projeto
+
+O **Mesma Prateleira** é um comparador de preço por unidade pensado para uso rápido com uma mão só no corredor do supermercado. Em vez de exigir contas de cabeça com pesos quebrados ou embalagens de tamanhos diferentes, o aplicativo coloca todas as opções "na mesma prateleira", destacando em tempo real qual item entrega o menor custo efetivo e qual o percentual de economia em relação às alternativas.
+
+A versão inicial (V1) é 100% client-side, sem necessidade de backend, utilizando estado local, exemplos em JSON e persistência de histórico via `localStorage`, pronta para publicação estática em Cloudflare Pages (`public/_redirects`) ou GitHub Pages.
+
+## Problema que o serviço pretende resolver
+
+Nas gôndolas de supermercado, consumidores enfrentam frequentemente distorções de preço e **reduflação** (*shrinkflation*): embalagens reduzidas (por exemplo, de 500 g para 400 g ou de 1 L para 900 ml) que aparentam estar mais baratas no valor de etiqueta, mas custam significativamente mais por quilo ou por litro.
+
+Mesmo quando há etiquetas de preço por unidade na prateleira, elas costumam ser pequenas, inconsistentes entre marcas ou ausentes em promoções e fardos. O **Mesma Prateleira** resolve essa fricção oferecendo uma calculadora instantânea, clara e à prova de erros de conversão entre grandezas (`g` vs `kg`, `ml` vs `L` e `un`).
+
+## Público-alvo
+
+- **Consumidores em geral** que desejam economizar nas compras recorrentes de supermercado, farmácia e atacarejo.
+- **Famílias e estudantes universitários** com orçamento controlado que comparam marcas, tamanhos econômicos e pacotes promocionais.
+- **Pequenos comerciantes e compradores de insumos** que precisam validar rapidamente o melhor custo-benefício entre fornecedores e embalagens.
+
+## Funcionalidades
+
+- **Comparador em tempo real (`/`):**
+  - Inicia com dois cards prontos para digitação rápida (`inputMode="decimal"` para teclado numérico no celular e suporte a vírgula ou ponto).
+  - Permite adicionar quantos produtos forem necessários (`+ Adicionar produto`) e remover itens excedentes.
+  - Equaliza automaticamente **Massa** (`g` e `kg` → `R$/kg`), **Volume** (`ml` e `L` → `R$/L`) e **Unidade** (`un` → `R$/un`).
+  - Detecta e bloqueia comparações inválidas entre grandezas incompatíveis (ex.: massa com volume), oferecendo ajuste rápido com um clique.
+  - Exibe banner de destaque com o vencedor, preço equalizado, percentual de economia em relação à segunda opção e ranking ordenado.
+  - Botão **Carregar exemplo** com cenários reais de supermercado (`src/data/presets.json`).
+- **Histórico local (`/historico`):**
+  - Salva comparações no `localStorage` com título opcional e data/hora.
+  - Permite reabrir qualquer comparação salva diretamente no comparador ou excluir registros.
+- **Página Sobre (`/sobre`):**
+  - Explica o funcionamento do app, o conceito de reduflação e demonstra de forma transparente o espaço reservado para monetização futura (`AdSlotMock`).
+- **Navegação SPA:**
+  - Transições instantâneas entre Comparador, Histórico e Sobre sem recarregamento de página, com fallback SPA configurado para Cloudflare Pages (`public/_redirects`).
+
+## Tecnologias utilizadas
+
+- **React 19** + **TypeScript** (tipagem estrita)
+- **Vite** (bundler e servidor de desenvolvimento)
+- **Tailwind CSS v4** (estilização mobile-first)
+- **React Router** (`react-router-dom`) para roteamento SPA
+- **Lucide React** para ícones leves em SVG
+- **Vitest** para testes unitários da regra de negócio (`src/utils/equalizer.test.ts`)
+- **ESLint** para padronização e qualidade de código
+- **Intl.NumberFormat** (`pt-BR` / `BRL`) para formatação monetária e de datas
+
+## Possibilidades de monetização
+
+Para manter a ferramenta gratuita e útil ao consumidor sem comprometer a usabilidade, o produto prevê caminhos sustentáveis de monetização:
+
+- **Ofertas patrocinadas equalizadas:** espaços discretos e identificados (demonstrados no componente `AdSlotMock`) onde supermercados e atacarejos locais podem divulgar ofertas da semana já apresentadas com preço por `kg`, `L` ou `un`.
+- **Links de afiliados:** redirecionamento opcional para compras online em marketplaces e redes parceiras quando houver oferta com melhor preço unitário.
+- **Versão Pro / Listas inteligentes (futuro):** recursos avançados opcionais, como listas de compras sincronizadas em nuvem, histórico de variação de preços por estabelecimento e leitura de etiquetas por câmera (OCR).
+
+## Como executar o projeto localmente
+
+### Pré-requisitos
+
+- **Node.js** 20+ e **npm** instalados.
+
+### Passos
+
+```bash
+# 1. Clone o repositório
+git clone <url-do-repositorio>
+cd mesma-prateleira
+
+# 2. Instale as dependências
+npm install
+
+# 3. Execute o servidor de desenvolvimento
+npm run dev
+```
+
+A aplicação ficará disponível no endereço exibido no terminal (por padrão `http://localhost:5173`).
+
+### Outros comandos úteis
+
+```bash
+# Executar testes unitários da lógica de equalização
+npm test
+
+# Verificar lint
+npm run lint
+
+# Gerar build de produção estático em dist/
+npm run build
+
+# Visualizar localmente o build de produção
+npm run preview
+```
