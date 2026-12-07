@@ -1,0 +1,46 @@
+[
+  {
+    "id": "cafe-tradicional",
+    "title": "Café Torrado (250g vs 500g vs 1kg)",
+    "description": "Clássico da reduflação: embalagem menor parece mais barata, mas custa bem mais por quilo.",
+    "category": "mass",
+    "items": [
+      { "name": "Pacote 250g", "price": "11,90", "quantity": "250", "unit": "g" },
+      { "name": "Pacote 500g", "price": "21,50", "quantity": "500", "unit": "g" },
+      { "name": "Pacote 1kg", "price": "39,90", "quantity": "1", "unit": "kg" }
+    ]
+  },
+  {
+    "id": "azeite-oliva",
+    "title": "Azeite de Oliva (250ml vs 500ml vs 1L)",
+    "description": "Compare garrafas de diferentes volumes em R$/L para descobrir o real custo-benefício.",
+    "category": "volume",
+    "items": [
+      { "name": "Garrafa 250ml", "price": "24,90", "quantity": "250", "unit": "ml" },
+      { "name": "Garrafa 500ml", "price": "42,90", "quantity": "500", "unit": "ml" },
+      { "name": "Lata 1L", "price": "79,90", "quantity": "1", "unit": "L" }
+    ]
+  },
+  {
+    "id": "papel-higienico",
+    "title": "Papel Higiênico (12 vs 16 vs 24 rolos)",
+    "description": "Pacotes promocionais nem sempre vencem no preço por rolo.",
+    "category": "unit",
+    "items": [
+      { "name": "Fardo 12 rolos", "price": "19,90", "quantity": "12", "unit": "un" },
+      { "name": "Fardo 16 rolos", "price": "24,80", "quantity": "16", "unit": "un" },
+      { "name": "Fardo 24 rolos", "price": "39,60", "quantity": "24", "unit": "un" }
+    ]
+  },
+  {
+    "id": "sabao-em-po",
+    "title": "Sabão em Pó (800g vs 1,6kg vs 2,4kg)",
+    "description": "Caixas e sachês com pesos quebrados dificultam o cálculo mental na gôndola.",
+    "category": "mass",
+    "items": [
+      { "name": "Caixa 800g", "price": "14,90", "quantity": "800", "unit": "g" },
+      { "name": "Sachê 1,6kg", "price": "26,90", "quantity": "1,6", "unit": "kg" },
+      { "name": "Caixa 2,4kg", "price": "41,90", "quantity": "2,4", "unit": "kg" }
+    ]
+  }
+]
