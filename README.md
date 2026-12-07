@@ -148,3 +148,19 @@ Push / Pull Request (main)
 3. Selecione o workflow **CI — Integração Contínua** na barra lateral esquerda.
 4. Clique na execução correspondente ao commit desejado para inspecionar o status (`✓` sucesso ou `✕` falha) e os logs detalhados de cada etapa.
 
+## Evidências da análise de qualidade
+
+O pipeline de Integração Contínua (`.github/workflows/ci.yml`) executa lint, testes unitários, geração de cobertura (`coverage/lcov.info`), análise estática no **SonarQube Cloud** (`SonarSource/sonarqube-scan-action`) e build de produção a cada push ou pull request na branch `main`.
+
+### Pipeline
+
+![Pipeline](docs/evidencias/pipeline.png)
+
+### SonarQube
+
+![SonarQube](docs/evidencias/sonarqube.png)
+
+### Quality Gate
+
+![Quality Gate](docs/evidencias/quality-gate.png)
+
