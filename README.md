@@ -76,33 +76,69 @@ Nas gôndolas de supermercado, consumidores enfrentam distorções de preço e *
 
 ## 5. Arquitetura da aplicação
 
-A aplicação é 100% client-side (sem necessidade de backend), organizada por responsabilidades:
+A aplicação segue uma **arquitetura SPA 100% client-side** (sem backend), separando claramente a camada de interface, o motor puro de regras de negócio e a persistência local no navegador. O build estático é entregue tanto via **GitHub Pages** quanto empacotado em container **Docker + Nginx (GHCR)**.
+
+```mermaid
+flowchart LR
+    U["Usuário (Mobile / Desktop)"] --> R["React Router v7 (SPA)"]
+
+    subgraph UI["Camada de Interface (React 19 + Tailwind v4)"]
+        R --> P1["/ — ComparadorPage"]
+        R --> P2["/historico — HistoricoPage"]
+        R --> P3["/sobre — SobrePage"]
+        P1 --> C1["ProductCard + ResultSummary"]
+        P1 --> C2["AdSlotMock (Monetização)"]
+        P3 --> C2
+    end
+
+    subgraph Domain["Domínio & Estado Local (TypeScript Strict)"]
+        P1 --> E["equalizer.ts (Função pura: R$/kg, R$/L, R$/un)"]
+        P1 --> J["presets.json (Exemplos reais)"]
+        P1 --> S["storage.ts (localStorage)"]
+        P2 --> S
+    end
+
+    subgraph Delivery["Entrega Estática"]
+        B["Vite 8 Build (dist/)"] --> GP["GitHub Pages"]
+        B --> DK["Docker Nginx Unprivileged (GHCR)"]
+    end
+
+    UI -. "empacotado em" .-> B
+```
+
+### Camadas e tecnologias utilizadas
+
+| Camada | Componentes / Arquivos | Responsabilidade |
+|---|---|---|
+| **Roteamento SPA** | `App.tsx`, `Navbar.tsx`, `React Router v7` | Navegação sem recarregamento entre `/`, `/historico` e `/sobre` (com fallback `404.html` / `nginx.conf`) |
+| **Interface Mobile-First** | `ComparadorPage`, `ProductCard`, `ResultSummary`, `AdSlotMock` | Entrada rápida (`inputMode="decimal"`), cálculo reativo, destaque do vencedor, cópia de resumo e espaço de anúncios mock |
+| **Motor de Equalização** | `src/utils/equalizer.ts`, `src/types/product.ts` | Conversão pura de massa (`g`/`kg`), volume (`ml`/`L`) e unidade (`un`), detecção de incompatibilidades e ranking |
+| **Dados e Persistência** | `src/data/presets.json`, `src/utils/storage.ts` | Exemplos prontos de supermercado e salvamento do histórico no `localStorage` |
+| **Qualidade e Testes** | `equalizer.test.ts`, `storage.test.ts`, `App.test.tsx`, `e2e/` | Testes unitários/integração (Vitest + RTL, 95% de cobertura) e E2E (Playwright) |
+
+<details>
+<summary>Ver estrutura de pastas do repositório</summary>
 
 ```text
 mesma-prateleira/
 ├── .github/
-│   ├── dependabot.yml           # Atualizações semanais de npm e GitHub Actions
-│   └── workflows/
-│       ├── ci.yml               # CI: lint, testes, cobertura, SonarQube e build
-│       ├── security.yml         # Segurança: npm audit, Gitleaks e CodeQL
-│       ├── deploy.yml           # CD: validação + build + deploy GitHub Pages
-│       ├── monitor.yml          # Observabilidade: health check agendado + issue
-│       └── docker.yml           # Bônus: build multi-stage e push para GHCR
-├── docs/evidencias/             # Capturas de tela das execuções e dashboard
-├── e2e/                         # Testes ponta a ponta com Playwright
-├── public/
-│   ├── _redirects               # Fallback SPA para Cloudflare Pages
-│   └── favicon.svg
+│   ├── dependabot.yml
+│   └── workflows/ (ci.yml, security.yml, deploy.yml, monitor.yml, docker.yml)
+├── docs/evidencias/
+├── e2e/
+├── public/ (_redirects, favicon.svg)
 ├── src/
-│   ├── components/              # Navbar, ProductCard, ResultSummary, AdSlotMock
-│   ├── data/presets.json        # Exemplos pré-prontos de supermercado
-│   ├── pages/                   # ComparadorPage, HistoricoPage, SobrePage
-│   ├── types/product.ts         # Tipagem estrita do domínio
-│   └── utils/                   # equalizer.ts (lógica pura), storage.ts e testes
-├── Dockerfile                   # Build multi-stage (Node 24 -> Nginx unprivileged)
-├── nginx.conf                   # Configuração SPA (try_files) e gzip
-└── sonar-project.properties     # Integração com SonarQube Cloud + lcov.info
+│   ├── components/ (Navbar, ProductCard, ResultSummary, AdSlotMock)
+│   ├── data/presets.json
+│   ├── pages/ (ComparadorPage, HistoricoPage, SobrePage)
+│   ├── types/product.ts
+│   └── utils/ (equalizer.ts, storage.ts e testes)
+├── Dockerfile
+├── nginx.conf
+└── sonar-project.properties
 ```
+
+</details>
 
 ---
 
@@ -115,29 +151,66 @@ O projeto adota **GitHub Flow** combinado com **Conventional Commits** e **Versi
 - **Pull Requests (PRs):** toda evolução relevante passa por PR validado automaticamente pelo GitHub Actions (`CI — Integração Contínua`, `Security`, `CodeQL`, `SonarCloud Code Analysis` e `Docker`) antes do merge.
 - **Versionamento Semântico (Git Tags + Releases):** entregas estáveis são marcadas com tags anotadas (`v1.0.0`, `v1.1.0`, `v1.2.0`), seguindo `vMAJOR.MINOR.PATCH`.
 
-```text
-main ─────────●───────────────────────────●─────────► (deploy contínuo + tag vX.Y.Z)
-               \                         /
-                ●───● (feat/...) ──► PR + CI/Security ✓
+```mermaid
+flowchart LR
+    M1["main (estável)"] --> B["Branch curta (feat/*, fix/*, docs/*)"]
+    B --> C["Commits semânticos"]
+    C --> PR["Pull Request para main"]
+    PR --> CHK{"Checks CI + Security + Docker"}
+    CHK -- "Falha ✕" --> B
+    CHK -- "Aprovado ✓" --> M2["Merge em main"]
+    M2 --> REL["Deploy GitHub Pages + GHCR + Tag vX.Y.Z"]
 ```
 
 ---
 
 ## 7. Pipeline CI/CD
 
-O processo automatizado é orquestrado pelo **GitHub Actions** com separação clara de responsabilidades:
+O processo automatizado é orquestrado pelo **GitHub Actions** por meio de **5 workflows dedicados** + **Dependabot**, separando validação de qualidade, segurança, empacotamento containerizado, deploy contínuo e monitoramento pós-deploy:
 
-```text
-Commit / Pull Request (main)
-        │
-        ├──► ci.yml       → Checkout → npm ci → Lint → Testes → Cobertura → SonarQube (Quality Gate) → Build
-        ├──► security.yml → npm audit (high/critical) + Gitleaks (secrets) + CodeQL (SAST)
-        ├──► docker.yml   → Build multi-stage Docker (+ push no GHCR em main/tags)
-        └──► deploy.yml   → Testes + Lint + Audit → Build (dist/ + 404.html) → Deploy GitHub Pages
-                                                                                      │
-        monitor.yml (cron 6/6h) ◄─────────────────────────────────────────────────────┘
-        └──► Health Check HTTP 200 + conteúdo esperado → Sucesso ✓ / Issue automática ✕
+```mermaid
+flowchart TD
+    EV["Push / Pull Request em main"] --> CI["ci.yml (Integração Contínua)"]
+    EV --> SEC["security.yml (Segurança)"]
+    EV --> DOCK["docker.yml (Docker + GHCR)"]
+    EV --> DEP["deploy.yml (Deploy Contínuo)"]
+    DEPBOT["Dependabot (Semanal)"] -. "Abre PRs de atualização" .-> EV
+
+    subgraph CI_FLOW["Qualidade & Cobertura"]
+        CI --> L1["npm ci → ESLint → Vitest + Coverage (lcov)"]
+        L1 --> SQ["SonarQube Cloud + Quality Gate (wait=true)"]
+        SQ --> B1["tsc -b + vite build"]
+    end
+
+    subgraph SEC_FLOW["Segurança (Shift-Left)"]
+        SEC --> AU["npm audit (high/critical)"]
+        SEC --> GL["Gitleaks (Secret Scanning)"]
+        SEC --> CQ["GitHub CodeQL (SAST)"]
+    end
+
+    subgraph CD_FLOW["Artefato & Publicação (somente main)"]
+        DEP --> V2["Testes + Lint + Audit → Build dist/ + 404.html"]
+        V2 --> GP["GitHub Pages (Aplicação Pública)"]
+        DOCK --> IMG["Build multi-stage → ghcr.io (main/tags)"]
+    end
+
+    CRON["Agendamento (cron 6/6h) ou Manual"] --> MON["monitor.yml (Health Check)"]
+    MON --> GP
+    MON --> RES{"HTTP 200 + Título OK?"}
+    RES -- "Sim ✓" --> SUM["Registra resumo no Actions"]
+    RES -- "Não ✕ (após 3x retry)" --> ISS["Abre GitHub Issue automática"]
 ```
+
+### Mapa dos Workflows configurados
+
+| Workflow | Gatilhos | Ferramentas / Etapas | Objetivo |
+|---|---|---|---|
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | `push`, `pull_request` (`main`) | `npm ci`, ESLint, Vitest, `lcov.info`, SonarQube Cloud (`qualitygate.wait=true`), `vite build` | Garantir qualidade, cobertura e build íntegro |
+| [`.github/workflows/security.yml`](.github/workflows/security.yml) | `push`, `pull_request`, `cron` semanal, manual | `npm audit`, Gitleaks CLI, GitHub CodeQL (`javascript-typescript`) | Detectar vulnerabilidades, segredos vazados e falhas SAST |
+| [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | `push` (`main`), manual | Testes, lint, audit, `vite build` + `404.html`, `upload-pages-artifact`, `deploy-pages` | Publicar automaticamente a SPA no GitHub Pages |
+| [`.github/workflows/monitor.yml`](.github/workflows/monitor.yml) | `cron` (a cada 6h), manual | `curl` com 3x retry, HTTP 200, validação de HTML, `GITHUB_STEP_SUMMARY`, `github-script` | Monitorar disponibilidade pós-deploy e abrir Issue em falha |
+| [`.github/workflows/docker.yml`](.github/workflows/docker.yml) | `push` (`main`, `v*`), `pull_request`, manual | Docker Buildx, `Dockerfile` multi-stage, push no GHCR | Validar container em PR e publicar imagem em `ghcr.io` |
+| [`.github/dependabot.yml`](.github/dependabot.yml) | Semanal (segunda-feira) | GitHub Dependabot (`npm` e `github-actions`) | Manter dependências e actions atualizadas via PR |
 
 ### Como verificar uma execução
 
@@ -239,6 +312,24 @@ Funcionamento do workflow `monitor.yml`:
 - **Gatilhos:** execução agendada a cada 6 horas (`cron: '0 */6 * * *'`) e disparo manual (`workflow_dispatch`).
 - **Health Check:** acessa `https://carloskvasir.github.io/mesma-prateleira/` com até **3 retentativas**, valida **HTTP 200**, verifica a presença do conteúdo esperado (`<title>Mesma Prateleira</title>`) e registra tempo de resposta e status no `GITHUB_STEP_SUMMARY`.
 - **Alerta automatizado:** em caso de falha persistente, abre automaticamente uma **GitHub Issue** de indisponibilidade (evitando duplicação caso já exista uma aberta).
+
+```mermaid
+sequenceDiagram
+    participant GA as GitHub Actions (monitor.yml)
+    participant APP as GitHub Pages (SPA Publicada)
+    participant GH as GitHub Issues
+
+    Note over GA: Execução agendada (cron 6/6h) ou manual
+    loop Até 3 tentativas (intervalo 5s)
+        GA->>APP: GET https://carloskvasir.github.io/mesma-prateleira/
+        APP-->>GA: HTTP Status + HTML + Tempo de resposta
+    end
+    alt HTTP 200 e "<title>Mesma Prateleira</title>" presente
+        GA->>GA: Registra métricas no GITHUB_STEP_SUMMARY (✓)
+    else Falha persistente
+        GA->>GH: Cria Issue automática de indisponibilidade (🚨)
+    end
+```
 
 ---
 
