@@ -12,12 +12,7 @@ import { saveComparisonToHistory } from '../utils/storage';
 const PRESETS = presetsData as PresetComparison[];
 
 function createId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  const bytes = new Uint32Array(2);
-  crypto.getRandomValues(bytes);
-  return `${Date.now()}-${bytes[0]!.toString(36)}-${bytes[1]!.toString(36)}`;
+  return crypto.randomUUID();
 }
 
 function createEmptyItem(unit: UnitType = 'g'): ProductItem {
