@@ -1,5 +1,10 @@
 # Mesma Prateleira
 
+[![CI — Integração Contínua](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/ci.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/deploy.yml/badge.svg)](https://github.com/carloskvasir/mesma-prateleira/actions/workflows/deploy.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=carloskvasir_mesma-prateleira&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=carloskvasir_mesma-prateleira)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=carloskvasir_mesma-prateleira&metric=coverage)](https://sonarcloud.io/summary/new_code?id=carloskvasir_mesma-prateleira)
+
 Aplicação Web (SPA) leve, estática e responsiva para comparar preços de produtos de diferentes pesos, volumes ou quantidades na mesma base (**R$/kg**, **R$/L** ou **R$/un**), desenvolvida para a **Atividade Prática 1** da disciplina **IC18SW** (UTFPR – Câmpus Dois Vizinhos).
 
 - **Autor:** Carlos Kvasir

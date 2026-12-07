@@ -3,6 +3,8 @@ import {
   equalizeProducts,
   formatCurrencyBRL,
   getCompatibleUnits,
+  getDisplayUnitLabel,
+  getUnitCategory,
   parseNumberInput,
 } from './equalizer';
 import type { ProductItem } from '../types/product';
@@ -13,6 +15,7 @@ describe('parseNumberInput', () => {
     expect(parseNumberInput('15.90')).toBeCloseTo(15.9);
     expect(parseNumberInput('R$ 28,50')).toBeCloseTo(28.5);
     expect(parseNumberInput('1.250,75')).toBeCloseTo(1250.75);
+    expect(parseNumberInput('1,250.75')).toBeCloseTo(1250.75);
   });
 
   it('retorna null para strings vazias ou inválidas', () => {
@@ -139,9 +142,16 @@ describe('utilitários auxiliares', () => {
   it('formata valores em BRL corretamente', () => {
     expect(formatCurrencyBRL(28)).toContain('28,00');
     expect(formatCurrencyBRL(28)).toContain('R$');
+    expect(formatCurrencyBRL(Number.NaN)).toContain('0,00');
   });
 
-  it('retorna unidades compatíveis por categoria', () => {
+  it('retorna categoria, rótulo e unidades compatíveis por grandeza', () => {
+    expect(getUnitCategory('g')).toBe('mass');
+    expect(getUnitCategory('L')).toBe('volume');
+    expect(getUnitCategory('un')).toBe('unit');
+    expect(getDisplayUnitLabel('mass')).toBe('kg');
+    expect(getDisplayUnitLabel('volume')).toBe('L');
+    expect(getDisplayUnitLabel('unit')).toBe('un');
     expect(getCompatibleUnits('mass')).toEqual(['g', 'kg']);
     expect(getCompatibleUnits('volume')).toEqual(['ml', 'L']);
     expect(getCompatibleUnits('unit')).toEqual(['un']);
